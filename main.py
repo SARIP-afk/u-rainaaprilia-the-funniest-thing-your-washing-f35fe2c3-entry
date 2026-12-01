@@ -22,6 +22,8 @@ ENTRY = (
 def main() -> int:
     if not 1 <= len(ENTRY) <= 280:
         raise ValueError(f"entry must be 1-280 chars, got {len(ENTRY)}")
+    if ENTRY != ENTRY.strip() or "\n" in ENTRY:
+        raise ValueError("entry must be a single line with no surrounding whitespace")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
